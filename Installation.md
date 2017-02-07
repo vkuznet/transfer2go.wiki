@@ -1,3 +1,6 @@
+## Installation
+The transfer2go tool is written in Go-language. As such, it can be compiled into static executable and deployed simply by copying it to desired node. To compile code please obtain Go-language first and appropriate list of dependencies, see below. Afterwards, just invoke make to build an executable.
+
 ## Dependencies
 transfer2go code is written in Go programming language. Once compiled it produces a static executable and does not require additional dependencies, but internally it depends on the following packages:
 - go get github.com/vkuznet/x509proxy # provides x509 support
