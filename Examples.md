@@ -10,6 +10,7 @@ Configuration file is JSON based and contains the following fields:
 - minterval, a metrics interval, i.e. how often agent metrics values will be acquired
 - verbose, verbosity level
 - name, a name of the agent (a node name in PhEDEx)
+- register, a remote agent URL where we can register this one
 Here is an example of such file with simple UNIX cp command as internal tool.
 ```
 {
@@ -21,7 +22,8 @@ Here is an example of such file with simple UNIX cp command as internal tool.
     "mfile":"metrics.log",
     "minterval":60,
     "verbose":0,
-    "name":"T4_vkair"
+    "name":"T4_vkair",
+    "register": "http://a.b.com/transfer2go"
 }
 ```
 
@@ -38,23 +40,34 @@ Here it is SQLite database (type sqlite3) and its uri. The Catalog file may cont
 ## Server examples
 ```
 # start the server on port 8989 and use configuration file
-transfer2go -port -config config.json
+transfer2go -config config.json
 
-# start the server on port 8987 with given config file
+# start the server with given config file
 # as well as provide registration end-point (another agent where this one will be registered)
 # and increase verbosity level
-transfer2go -port 8987 -config config.json -register http://localhost:8989 -verbose 1
+transfer2go -config config.json -agent http://localhost:8989 -verbose 1
 ```
 
 ### Client examples
 ```
-# upload local file (myfile) to specific agent (http://localhost:8989)
-# and place it on T4 node as /store/file.root logical file name
-transfer2go -agent http://localhost:8989 -src=myfile -dst=T4:/store/file.root
+# we can register local files in our agent by providing records.json files, e.g.
 
-# place request to agent (http://localhost:8989) to transfer file (/store/file.root) from T4 node to another node (T4_vk)
-transfer2go -agent http://localhost:8989 -src=T4:/store/file.root -dst=T4_vk
+[
+    {"lfn":"/store/file.root",
+     "pfn":"/path/file3.root",
+     "block":"abc-123",
+     "dataset":"/a/b/c"}
+]
 
+# and now we can upload these records to the agent catalog
+transfer2go -register=records.json -agent=http://localhost:8989
+
+# if we want to transfer a file to T2_site_name, we'll do
+transfer2go -agent http://localhost:8989 -src=file.root -dst=T4_site_name
+
+# similarly we can transfer a block (/a/b/c#123) or a dataset (/a/b/c), e.g.
+transfer2go -agent http://localhost:8989 -src=/a/b/c#123 -dst=T4_site_name
+transfer2go -agent http://localhost:8989 -src=/a/b/c -dst=T4_site_name
 ```
 
 we also may acquire some info about running agents via plain HTTP requests, e.g.
