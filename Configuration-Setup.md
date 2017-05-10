@@ -89,3 +89,15 @@ A catalog file is simple JSON file which describes catalog nature, e.g.
 ```
 Here it is SQLite database (type sqlite3) and its uri. The Catalog file may contain also Login/Password/Owner fields necessary for other databases.
 
+## Test Setup
+
+First, start the server using `test/config.json` configuration. Put all the testing configuration under the `test` folder.
+
+```
+$ transfer2go -config test/config.json -auth=false
+```
+Test endpoints:
+```
+$ cd test
+$ go test
+```
