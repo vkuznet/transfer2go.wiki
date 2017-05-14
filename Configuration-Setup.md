@@ -19,7 +19,7 @@ transfer2go -config config.json -agent http://localhost:8989 -verbose 1
 [
     {"lfn":"/store/file.root",
      "pfn":"/path/file3.root",
-     "block":"abc-123",
+     "block":"/a/b/c#123",
      "dataset":"/a/b/c"}
 ]
 
