@@ -98,6 +98,5 @@ $ transfer2go -config test/config.json -auth=false
 ```
 Test endpoints:
 ```
-$ cd test
-$ go test
+$ bash test.sh
 ```
