@@ -91,12 +91,8 @@ Here it is SQLite database (type sqlite3) and its uri. The Catalog file may cont
 
 ## Test Setup
 
-First, start the server using `test/config.json` configuration. Put all the testing configuration under the `test` folder.
+Create three different database `catalog.db`, `catalog2.db`, `main.db` under `test/catalog` folder using schema of `static/sql/sqlite3/schema.sql` file.
 
-```
-$ transfer2go -config test/config.json -auth=false
-```
-Test endpoints:
 ```
 $ bash test.sh
 ```
