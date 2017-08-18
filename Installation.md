@@ -29,3 +29,10 @@ To use this driver we define dbfile with *ora* entry
 ```
 ora oracleLogin/oraclePassword@DB
 ```
+
+## Build Project
+
+```
+$ go build
+$ ./transfer2go
+```
