@@ -63,19 +63,28 @@ Configuration file is JSON based and contains the following fields:
 - verbose, verbosity level
 - name, a name of the agent (a node name in PhEDEx)
 - register, a remote agent URL where we can register this one
+- type, pull/push in order to active the respective models. In pull model start main-agent in pull type while rest of them should be push type.
+- MonitorTime, time after which need to reset and recalculate the system param.
+- router, make it true to use the smart router.
+- trinterval, parameter for the router to retrain the ML model after certain interval.
 Here is an example of such file with simple UNIX cp command as internal tool.
 ```
 {
-    "catalog":"catalog.json",
+    "catalog":"test/catalog/main.json",
     "protocol":"cp",
-    "backend":"/tmp/vk",
+    "backend":"/tmp",
     "tool":"/bin/cp",
     "url":"http://localhost:8989",
     "mfile":"metrics.log",
+    "csvfile":"history.csv",
     "minterval":60,
     "verbose":0,
-    "name":"T4_vkair",
-    "register": "http://a.b.com/transfer2go"
+    "name":"Test",
+    "staticdir":"static",
+    "type":"pull",
+    "MonitorTime":3600,
+    "trinterval": "10s",
+    "router":true
 }
 ```
 
