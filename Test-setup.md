@@ -23,59 +23,91 @@ sqlite3 <dbFileName> < static/sql/sqlite3/schema.sql
 
 and place these db files into test/catalog area
 
-If you don't have complete access to agent's ports you need to setup SSH tunnels to them:
-
----------------------------- Setup ---------------------------
+If you don't have complete access to agent's ports you need to setup SSH tunnels to them.
 
 ### Setting up SSH tunnels
+By default the 8989, 8000, 9000 ports are used for main, source and destination hosts, respectively.
+You can do it as following:
 ```
-$ ssh -S none -L 8000:localhost:8000 source-server.cern.ch -fN  # from uibo-cms-02.cr.cnaf.infn.it to source-server
-$ ssh -S none -L 8989:localhost:8989 main-agent.cern.ch -fN     # from uibo-cms-02.cr.cnaf.infn.it to main-agent
+# PORT_NUMBER is a port number on remote host, it will be forwarded to the same port on localhost
+$ ssh -S none -L PORT_NUMBER:localhost:PORT_NUMBER hostname -fN
+```
 
-# Also, make ssh tunnel between main-agent to source and source to main-agent. 
-# If you will not then you need to modify ip addresses manually. 
-$ ssh -S none -L 8989:localhost:8989 main-agent.cern.ch -fN     # from source-server to main-agent
-$ ssh -S none -L 8000:localhost:8000 source-server.cern.ch -fN  # from main-agent to source-sercer
+For example:
+```
+# tunnel ports from destination to source and main hosts
+$ ssh -S none -L 8000:localhost:8000 $sourcehost -fN
+$ ssh -S none -L 8989:localhost:8989 $mainhost -fN
+
+# tunnel ports from main host to source and destination
+$ ssh -S none -L 8000:localhost:8000 $sourcehost -fN
+$ ssh -S none -L 9000:localhost:9000 $desthost -fN
+
+# tunnel ports from source to main host
+$ ssh -S none -L 8989:localhost:8989 $mainhost -fN
+$ ssh -S none -L 9000:localhost:9000 $desthost -fN
 ```
 
 ### Starting main agent
 ```
-$ ssh $mainhost
-# cd transfer2go area
+# login to mainhost and cd to transfer2go area
+# we do not need to register our main agent with anyone
 $ bash supervisor.sh ./transfer2go -config test/config/main.json -auth=false
 ```
 
 ### Starting destination agent
 ```
-$ ssh $desthost
-# cd transfer2go area
-$ bash supervisor.sh ./transfer2go -agent http://localhost:8989 -config test/config/destination.json -auth=false
+# login to desthost and cd to transfer2go area
+# here we register our agent with main one accessed at http://localhost:8989
+$ bash supervisor.sh ./transfer2go -config test/config/destination.json -auth=false -agent http://localhost:8989
 ```
 
 ### Start source agent
 ```
-$ ssh $sourcehost
-# cd transfer2go area
+# login to sourcehost and cd to transfer2go area
+# here we register our agent with main one accessed at http://localhost:8989
 $ bash supervisor.sh ./transfer2go -config test/config/source.json -auth=false -agent http://localhost:8989
 ```
 
+### Test agents
+You can check all agents status using simple curl command:
+```
+curl http://localhost:8000
+Default page: 2017-09-02 01:28:47.345237749 +0200 CEST
+agents: map[Test:http://localhost:8989 destination:http://localhost:9000 source:http://localhost:8000]
+```
+Here we sent query to source agent (http://localhost:8000) and it replied with list of known agents: Test (the main one),
+source and destination.
+
 ### Register data in source agent
+To register data in source agent we can use any file or you make create one by yourself. Then you need to add file information into records.json file. Here is an example of such file
 ```
-# Create a fake file on source-server (prefered location: /mnt/volume). 
-# Modify records.json file situated under the folder /transfer2go/test/data/records.json to point to that fake file.
-# Run the following command to register files to source-server.
+[
+ {"lfn":"file.root", "pfn":"/real/path/file.root", "block":"/a/b/c#123", "dataset":"/a/b/c"}
+]
+```
+This file contains list of JSON records describing your dataset/block/file attributes. With this file you may upload your data into source agent (here we use data from test/data/records.json file)
+```
 $ ./transfer2go -register=test/data/records.json -agent=http://localhost:8000 -auth=false
-
-# Sometimes due to the ssh tunnel you can't directly submit the post request int that case use this script to register fake request.
-link - https://gist.github.com/rishiloyola/45bbea8ccfcf86712fb1bcdaa7788697
 ```
+The data will be registered in source agent.
 
-
-### Submit request from your browser
+### Transfer data from source to destination
+To transfer the data you need to submit a client request to main agent to initiate the transfer.
+This can be done as following
 ```
-# Make ssh tunnel between your machine and lxplus. or to access html interface
-$ ssh -D 8123 -f -C -q -N rshah@188.184.91.238
-
-# After registering request open this url to approve the request
-url - http://main-agent.cern.ch:8989/html/main.html
+# we specify file on source agent as source:file where source is agent alias name and file is an LFN
+# for destination we can use either its alias name or its URL
+./transfer2go -agent=http://localhost:8989 -src=source:file.root -dst=destination -verbose 1
 ```
+Similarly, we can transfer entire dataset or block, e.g.
+```
+./transfer2go -agent=http://localhost:8989 -src=source:/a/b/c -dst=destination -verbose 1
+./transfer2go -agent=http://localhost:8989 -src=source:/a/b/c#123 -dst=destination -verbose 1
+```
+This request will be send to main agent for approval. Now we should visit main agent URL and approve our request. Please visit main agent URL (if necessary create an SSH tunnel to it) at http://localhost:8989. The pending request will looks like this
+![Main Agent Pending page](https://www.dropbox.com/s/jpanlqakng15ijs/transfer2go_main_pending.png)
+
+Currently (as of 09/02/2017) the transfer2go client command is not yet finished, but we provide example code [https://gist.github.com/rishiloyola/45bbea8ccfcf86712fb1bcdaa7788697](submit_test.go) to submit request. You need to adjust main/source/destination URls in this file as well as file name on line 41. Then you can run it on any node where you have transfer2go as following `go test submit_test.go`.
+
+Once transfer is approved the appropriate file/data/blocks will be transferred to a destination node.
