@@ -108,6 +108,6 @@ Similarly, we can transfer entire dataset or block, e.g.
 This request will be send to main agent for approval. Now we should visit main agent URL and approve our request. Please visit main agent URL (if necessary create an SSH tunnel to it) at http://localhost:8989. The pending request will looks like this
 ![Main Agent Pending page](https://www.dropbox.com/s/jpanlqakng15ijs/transfer2go_main_pending.png)
 
-Currently (as of 09/02/2017) the transfer2go client command is not yet finished, but we provide example code [https://gist.github.com/rishiloyola/45bbea8ccfcf86712fb1bcdaa7788697](submit_test.go) to submit request. You need to adjust main/source/destination URls in this file as well as file name on line 41. Then you can run it on any node where you have transfer2go as following `go test submit_test.go`.
+Currently (as of 09/02/2017) the transfer2go client command is not yet finished, but we provide example code [submit_test.go](https://gist.github.com/rishiloyola/45bbea8ccfcf86712fb1bcdaa7788697) to submit request. You need to adjust main/source/destination URls in this file as well as file name on line 41. Then you can run it on any node where you have transfer2go as following `go test submit_test.go`.
 
 Once transfer is approved the appropriate file/data/blocks will be transferred to a destination node.
