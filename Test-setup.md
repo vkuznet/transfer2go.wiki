@@ -105,8 +105,8 @@ Similarly, we can transfer entire dataset or block, e.g.
 ./transfer2go -agent=http://localhost:8989 -src=source:/a/b/c -dst=destination -verbose 1
 ./transfer2go -agent=http://localhost:8989 -src=source:/a/b/c#123 -dst=destination -verbose 1
 ```
-This request will be send to main agent for approval. Now we should visit main agent URL and approve our request. Please visit main agent URL (if necessary create an SSH tunnel to it) at http://localhost:8989. The pending request will looks like this
-![Main Agent Pending page](https://www.dropbox.com/s/jpanlqakng15ijs/transfer2go_main_pending.png)
+This request will be send to main agent for approval. Now we should visit main agent URL and approve our request. Please visit main agent URL (if necessary create an SSH tunnel to it) at http://localhost:8989. The pending request will looks like this, see
+[Main Agent Pending page](https://www.dropbox.com/s/jpanlqakng15ijs/transfer2go_main_pending.png) link.
 
 Currently (as of 09/02/2017) the transfer2go client command is not yet finished, but we provide example code [submit_test.go](https://gist.github.com/rishiloyola/45bbea8ccfcf86712fb1bcdaa7788697) to submit request. You need to adjust main/source/destination URls in this file as well as file name on line 41. Then you can run it on any node where you have transfer2go as following `go test submit_test.go`.
 
