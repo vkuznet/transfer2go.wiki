@@ -23,6 +23,8 @@ sqlite3 <dbFileName> < static/sql/sqlite3/schema.sql
 
 and place these db files into test/catalog area
 
+Need go version >= 1.8 to compile it.
+
 If you don't have complete access to agent's ports you need to setup SSH tunnels to them.
 
 ### Setting up SSH tunnels
