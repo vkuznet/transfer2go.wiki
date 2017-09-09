@@ -2,9 +2,9 @@
 To perform the tests we need 3 nodes, the main agent (coordinator), the source agent (which keeps our data) and destination agent (where we'll relocate the data). We define them as following:
 
 ```
-mainhost=host1.cern.ch # change to your host name
-sourcehost=host2.cern.ch # change to your host name
-desthost=host3.cern.ch # change to your host name.
+mainhost=main-agent.cern.ch
+sourcehost=source-server.cern.ch
+desthost=destination-1.cern.ch
 ```
 
 Each host should have transfer2go executable which can be obtained as
@@ -22,6 +22,8 @@ sqlite3 <dbFileName> < static/sql/sqlite3/schema.sql
 ```
 
 and place these db files into test/catalog area
+
+**NOTE:** Make sure your dbFileName is same as mentioned in test/catalog/main.json file.
 
 Need go version >= 1.8 to compile it.
 
