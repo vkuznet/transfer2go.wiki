@@ -31,3 +31,4 @@ All POST APIs are used internally and will not be visible for end-clients.
 - URL/request, initiate transfer work for given request
 - URL/register, register agent with another one
 - URL/protocol, modify agent protocol, client may send a protocol request to switch agent protocol
+- URL/action, apply action to the agent, e.g. pulltransfer or pushtransfer which initiate transfer for given request
