@@ -30,8 +30,8 @@ transfer2go -register=records.json -agent=http://localhost:8989
 transfer2go -agent http://localhost:8989 -src=file.root -dst=T4_site_name
 
 # similarly we can transfer a block (/a/b/c#123) or a dataset (/a/b/c), e.g.
-transfer2go -agent http://localhost:8989 -src=/a/b/c#123 -dst=T4_site_name
-transfer2go -agent http://localhost:8989 -src=/a/b/c -dst=T4_site_name
+transfer2go -model=pull -agent=http://localhost:8989 -src=SourceAgent-2:a/b/c -dst=DestinationAgent -auth=false
+transfer2go -model=pull -agent=http://localhost:8989 -src=SourceAgent-2:a/b/c#123 -dst=DestinationAgent -auth=false
 ```
 
 we also may acquire some info about running agents via plain HTTP requests, e.g.
