@@ -125,3 +125,4 @@ sourcehost1=source-server.cern.ch
 sourcehost2=uibo-cms-02.cr.cnaf.infn.it
 desthost=uibo-cms-03.cr.cnaf.infn.it
 ```
+Follow the same setup steps.
