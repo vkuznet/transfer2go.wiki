@@ -4,7 +4,7 @@ To perform the tests we need 3 nodes, the main agent (coordinator), the source a
 ```
 mainhost=main-agent.cern.ch
 sourcehost=source-server.cern.ch
-desthost=destination-1.cern.ch
+desthost=uibo-cms-02.cr.cnaf.infn.it
 ```
 
 Each host should have transfer2go executable which can be obtained as
@@ -118,3 +118,10 @@ Once transfer is approved the appropriate file/data/blocks will be transferred t
 <br>
 <br>
 ## For test 5-6
+
+```
+mainhost=main-agent.cern.ch
+sourcehost1=source-server.cern.ch
+sourcehost2=uibo-cms-02.cr.cnaf.infn.it
+desthost=uibo-cms-03.cr.cnaf.infn.it
+```
