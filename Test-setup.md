@@ -109,13 +109,28 @@ Similarly, we can transfer entire dataset or block, e.g.
 ./transfer2go -agent=http://localhost:8989 -src=source:/a/b/c -dst=destination -verbose 1
 ./transfer2go -agent=http://localhost:8989 -src=source:/a/b/c#123 -dst=destination -verbose 1
 ```
-This request will be send to main agent for approval. Now we should visit main agent URL and approve our request. Please visit main agent URL (if necessary create an SSH tunnel to it) at http://localhost:8989. The pending request will looks like this, see
+This request will be send to main agent for approval. Now we should visit main agent URL and approve our request. 
+This can be done either via web or CLI interfaces. 
+
+For web interface please visit main agent URL (if necessary create an SSH tunnel to it) at http://localhost:8989. The pending request will looks like this, see
 [Main Agent Pending page](https://www.dropbox.com/s/jpanlqakng15ijs/transfer2go_main_pending.png) link.
 
-Currently (as of 09/02/2017) the transfer2go client command is not yet finished, but we provide example code [submit_test.go](https://gist.github.com/rishiloyola/45bbea8ccfcf86712fb1bcdaa7788697) to submit request. You need to adjust main/source/destination URls in this file as well as file name on line 41. Then you can run it on any node where you have transfer2go as following `go test submit_test.go`.
+For CLI interface you will issue the following command:
+```
+# fetch list of pending requests
+curl -s "https://localhost:8989/list?type=pending"
+# results will look like this output
+[{"ts":0,"file":"file.root","block":"","dataset":"",
+  "srcUrl":"http://localhost:8000","srcAlias":"sourceAgent",
+  "dstUrl":"http://localhost:9000","dstAlias":"destinationAgent",
+  "delay":0,"id":1505303694,"priority":0,"status":"","FailedRecords":null}]
 
+# now you can approve specific request
+./transfer2go -agent=http://localhost:8989 -approve=1505303694
+```
 Once transfer is approved the appropriate file/data/blocks will be transferred to a destination node.
 <br>
+Please note, at the moment anyone can approve requests in CLI/web interface. Later, the proper authorization will be put in place and will be based on policies, such as certain group of people will have rights to do the approval.
 <br>
 ## For test 5-6
 
