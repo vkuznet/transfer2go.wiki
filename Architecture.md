@@ -1,10 +1,10 @@
 ## Transfer2go architecture
 
-![Transfer2go architecture](https://www.dropbox.com/s/rd0hv66a407hja3/Transfer2goArchitecture.png)
+![Transfer2go architecture](https://github.com/vkuznet/transfer2go/blob/master/static/images/Transfer2goArchitecture.png)
 
 ## Transfer2go data/request flow
 
-![Transfer2go data/request flow](https://www.dropbox.com/s/z56qx06shk1y2u2/Transfer2go_RequestFlow.png)
+![Transfer2go data/request flow](https://github.com/vkuznet/transfer2go/blob/master/static/images/Transfer2go_RequestFlow.png)
 
 ## Original design diagram
 
