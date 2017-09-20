@@ -1,3 +1,13 @@
+## Transfer2go architecture
+
+![Transfer2go architecture](https://www.dropbox.com/s/rd0hv66a407hja3/Transfer2goArchitecture.png)
+
+## Transfer2go data/request flow
+
+![Transfer2go data/request flow](https://www.dropbox.com/s/z56qx06shk1y2u2/Transfer2go_RequestFlow.png)
+
+## Original design diagram
+
 ![](http://i66.tinypic.com/25j9kwm.jpg)
 
 Very first destination agent register a transfer request to the main agent. The main agent has the web interface to approve and delete these requests. After approving the request main agent sends an acknowledge message to source agent to push the data to the destination agent. Before sending the acknowledge message to source agent main agent also verifies that weather destination agent is up or not.
