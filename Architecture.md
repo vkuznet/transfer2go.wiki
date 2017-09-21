@@ -6,9 +6,15 @@ The transfer2go system consists of 3 types of agents, one is a registration agen
 
 ## Transfer2go data/request flow (pull model)
 
-![Transfer2go data/request flow](https://github.com/vkuznet/transfer2go/blob/master/static/images/Transfer2go_RequestFlow.png)
+![Transfer2go data/request flow](https://github.com/vkuznet/transfer2go/blob/master/static/images/Transfer2go_RequestFlow_Pull.png)
 
 Here is a data and request flow within pull model. The client place a request to registration agent (main agent). It finds out where data reside by placing request to source agents, and place request into persistent store and its queue. Then it sends request to a destination agent. The destination agent place it into its transfer queue and request data download from a source agent. The source agent can either reply 204 No Content (when data is not yet ready, e.g. reside on tape) or 200 OK (when data is ready). If former happens, the request is put on hold at destination agent. When data is ready it fetches it via HTTP, place in its own disk space and record its meta-data in its Meta-data DB. Finally it sends request to registration agent that the process is finished. The registration agent update its request DB and proceed with handling other requests.
+
+## Transfer2go data/request flow (push model)
+
+![Transfer2go data/request flow](https://github.com/vkuznet/transfer2go/blob/master/static/images/Transfer2go_RequestFlow_Push.png)
+
+this design is similar to pull model but registration agent send request to source agent instead of destination one. In this scenario source agent initiate a request via HTTP POST (push) to destination one. Data are uploaded to destination agent.
 
 ## Original design diagram
 
