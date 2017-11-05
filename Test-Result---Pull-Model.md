@@ -18,7 +18,9 @@
 
 - After the setup, build and run the agents on each of these three machines. [Start](https://github.com/vkuznet/transfer2go/blob/master/test/config/main.json#L12) the main agent in pull based model. Register source and destination agent with the main agent.
 
-- For this test, VMs are behind the CERN firewall so we need to make a ssh tunnel between the destination-source and destination-main agent.
+- For this test, VMs are behind the CERN firewall therefor we used a ssh tunnel between the destination-source and destination-main agent.
+
+![SSHTunnel](https://github.com/vkuznet/transfer2go/blob/master/static/images/test-architecture-2.png)
 
 **Network monitoring tool: iftop (version 1.0pre4)**
 
