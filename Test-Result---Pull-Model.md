@@ -450,7 +450,7 @@ Tool: iftop
 
 **Redo: Test4**
 
-**Test4: **"INCOMPLETE DATASET TEST". Another step would be to redo test 3 by renaming e.g. 1 file on site A, so it cannot be found. The system is able to tell you that 9 files are transferred and the 10th is impossible?
+**Test4:** "INCOMPLETE DATASET TEST". Another step would be to redo test 3 by renaming e.g. 1 file on site A, so it cannot be found. The system is able to tell you that 9 files are transferred and the 10th is impossible?
 
 **Source:**
 
@@ -534,7 +534,7 @@ Destination: [gist](https://gist.github.com/rishiloyola/ea46ce6e91edfbd214b05398
 
 Source: [gist](https://gist.github.com/rishiloyola/ea46ce6e91edfbd214b05398e8fdb788#file-gistfile1-txt-L306)
 
-**[Screen shot**s](https://drive.google.com/drive/folders/0B9xAhdYalMtFaTFjdVZsM2NNQUU?usp=sharing)
+[Screen shots](https://drive.google.com/drive/folders/0B9xAhdYalMtFaTFjdVZsM2NNQUU?usp=sharing)
 
 **Observations**:
 
@@ -544,11 +544,11 @@ Source: [gist](https://gist.github.com/rishiloyola/ea46ce6e91edfbd214b05398e8fdb
 
 - After 480 seconds destination agent discarded the request.
 
-**Throughput**** Calculation **
+**Throughput Calculation**
 
 **Source:**
 
-**	**Host: source-server.cern.ch
+Host: source-server.cern.ch
 
 Ram: 1.8 GB
 
@@ -566,11 +566,11 @@ Ram: 36GB
 
 Core: 12 cores 
 
-**Data: **
+**Data:**
 
-10 files of same dataset . Size of each file is 1GB.
+10 files of same dataset. Size of each file is 1GB.
 
-**Note****: **Below mentioned throughput is measured in parallel mode. The overall throughput is greater than the throughput of a single file. In the pull model data is bypassing through the ssh tunnel. There is one ssh tunnel require while pulling the data from source agent. Here is the link to diagram - [link](https://docs.google.com/drawings/d/1S5rNtv9Ypsj-a_USGJgcQ3x_VaWDGIfipmHB2g2YC5s/edit?usp=sharing). While in push model source agent is directly pushing the data to destination agent i.e. without using the ssh tunnel.
+**Note**: Below mentioned throughput is measured in parallel mode. The overall throughput is greater than the throughput of a single file. In the pull model data is bypassing through the ssh tunnel. There is one ssh tunnel require while pulling the data from source agent. Here is the link to diagram - [link](https://docs.google.com/drawings/d/1S5rNtv9Ypsj-a_USGJgcQ3x_VaWDGIfipmHB2g2YC5s/edit?usp=sharing). While in push model source agent is directly pushing the data to destination agent i.e. without using the ssh tunnel.
 
 **Parallel Transfer**
 
@@ -790,7 +790,7 @@ Core: 12 cores
 
 **Sequential Transfer**
 
-**Note: **I am transferring one by one files of different sizes. In this case the throughput of that transfers process can be equivalent to the overall system’s throughput.
+**Note:** I am transferring one by one files of different sizes. In this case the throughput of that transfers process can be equivalent to the overall system’s throughput.
 
 **Pull Model**
 
