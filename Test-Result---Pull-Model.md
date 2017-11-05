@@ -22,13 +22,13 @@
 
 **Network monitoring tool: iftop (version 1.0pre4)**
 
--> Used to monitor bandwidth, latency and throughput.
+- Used to monitor bandwidth, latency and throughput.
 
--> How to read the information: [https://linoxide.com/monitoring-2/iftop-network-traffic/](https://linoxide.com/monitoring-2/iftop-network-traffic/)
+- How to read the information: [https://linoxide.com/monitoring-2/iftop-network-traffic/](https://linoxide.com/monitoring-2/iftop-network-traffic/)
 
 **Tests**
 
-**Note: **Each and every test is monitored by iftop(monitor network bandwidth) and top(monitor CPU usage/memory) tools. The table data provides information about maximum CPU usage and memory usage while transferring the data. The CPU time represents how much time it requires on source agent and destination agent to complete the transfer process. It is the total CPU time the task has used since it started. 
+**Note:** Each and every test is monitored by iftop(monitor network bandwidth) and top(monitor CPU usage/memory) tools. The table data provides information about maximum CPU usage and memory usage while transferring the data. The CPU time represents how much time it requires on source agent and destination agent to complete the transfer process. It is the total CPU time the task has used since it started. 
 
 **Test 1/2:**  "TRANSFER MONITORING TEST". Check  if file arrives at destination in the same health as the original one (cksum, for example), and monitor a single transfer and its behavior, performance, CPU load on all involved machines.
 
@@ -122,7 +122,7 @@ Case -2  - [gist](https://gist.github.com/rishiloyola/f994a433affef7b97554edba69
 
 Case -3  - [gist](https://gist.github.com/rishiloyola/7e0386ffc8b0f822a18963a9098ed907)  
 
-**Network Rate: **
+**Network Rate:**
 
 Peak Rate : 475 Mb
 
@@ -134,19 +134,19 @@ Tool: iftop
 
 Observation:
 
--> Successfully transferred the files between source-server(VM) and [uibo-cms-03](http://uibo-cms-02) site with the completely verification using adler32 hash.
+- Successfully transferred the files between source-server(VM) and [uibo-cms-03](http://uibo-cms-02) site with the completely verification using adler32 hash.
 
--> Did the measurement of CPU and memory usage using top command. 
+- Did the measurement of CPU and memory usage using top command. 
 
--> The data during the transfer process is passed through the ssh tunnel. There are basically two ssh tunnels one is between source-server and [uibo-cms-03.cr.cnaf.infn.it](http://uibo-cms-02.cr.cnaf.infn.it)(IP: 131.154.141.247), another one between source-server and [uibo-cms-02.cr.cnaf.infn.it](http://uibo-cms-02.cr.cnaf.infn.it)(main-agent).
+- The data during the transfer process is passed through the ssh tunnel. There are basically two ssh tunnels one is between source-server and [uibo-cms-03.cr.cnaf.infn.it](http://uibo-cms-02.cr.cnaf.infn.it)(IP: 131.154.141.247), another one between source-server and [uibo-cms-02.cr.cnaf.infn.it](http://uibo-cms-02.cr.cnaf.infn.it)(main-agent).
 
--> In the table CPU (%) and MEM % are representing maximum threshold.
+- In the table CPU (%) and MEM % are representing maximum threshold.
 
--> In this model destination-agent is using more memory as compared to the push model’s destination agent.
+- In this model destination-agent is using more memory as compared to the push model’s destination agent.
 
--> The total CPU time is almost same in push and pull model.
+- The total CPU time is almost same in push and pull model.
 
-**Test3: **"DATASET TEST". The next step would be to mimic a dataset (multi-file) transfer, i.e. take a bunch of random files (e.g. 10), could even be replicas of the same one but with different names, trigger a transfer of the entire set (still, on the same A->B path as in point 1), and have them all moved to destination. Monitor how the system behaves, if as expected or not (e.g. sequential? in parallel? how in parallel? who arrives first? all cksum-ok? how long did it took? any configuration change to be tried out?). 
+**Test3:** "DATASET TEST". The next step would be to mimic a dataset (multi-file) transfer, i.e. take a bunch of random files (e.g. 10), could even be replicas of the same one but with different names, trigger a transfer of the entire set (still, on the same A->B path as in point 1), and have them all moved to destination. Monitor how the system behaves, if as expected or not (e.g. sequential? in parallel? how in parallel? who arrives first? all cksum-ok? how long did it took? any configuration change to be tried out?). 
 
 **Source:**
 
@@ -208,9 +208,9 @@ Note: Here cpu usage is greater than 100 that means it is using more than one cp
 
 [screen-shots](https://drive.google.com/drive/folders/0B9xAhdYalMtFWmU1RWxPaUNxUHM?usp=sharing)
 
-**Table Data: **[gist](https://gist.github.com/rishiloyola/1d5a3c4775949b5eac51c81dd88cbd2d)
+**Table Data:** [gist](https://gist.github.com/rishiloyola/1d5a3c4775949b5eac51c81dd88cbd2d)
 
-**Network Rate: **
+**Network Rate:**
 
 Peak Rate : 585 Mb
 
@@ -220,15 +220,15 @@ Tool: iftop
 
 Observation: 
 
--> In this case, the use of bandwidth completely depends on the how golang is scheduling their go routines. 
+- In this case, the use of bandwidth completely depends on the how golang is scheduling their go routines. 
 
--> Nature was quite random. Sometimes there was a sudden jump in transfer rate while on the other hand rate limit reached to at its bottom limit.
+- Nature was quite random. Sometimes there was a sudden jump in transfer rate while on the other hand rate limit reached to at its bottom limit.
 
--> There was sudden drop while transferring files because files were not staged. So the agent was on hold for a min.
+- There was sudden drop while transferring files because files were not staged. So the agent was on hold for a min.
 
--> Pull model transfers all the files in parallel only. RequestHandler first retrieve all the files and creates separate transfer requests for each file. Then it pass it pass all the requests to the mentioned destination. Push model has logic to transfer files one by one (Logic  - [link](https://github.com/vkuznet/transfer2go/blob/master/core/request.go#L432-L485)).
+- Pull model transfers all the files in parallel only. RequestHandler first retrieve all the files and creates separate transfer requests for each file. Then it pass it pass all the requests to the mentioned destination. Push model has logic to transfer files one by one (Logic  - [link](https://github.com/vkuznet/transfer2go/blob/master/core/request.go#L432-L485)).
 
-**Test4: **"INCOMPLETE DATASET TEST". Another step would be to redo test 3 by renaming e.g. 1 file on site A, so it cannot be found. The system is able to tell you that 9 files are transferred and the 10th is impossible?
+**Test4:** "INCOMPLETE DATASET TEST". Another step would be to redo test 3 by renaming e.g. 1 file on site A, so it cannot be found. The system is able to tell you that 9 files are transferred and the 10th is impossible?
 
 **Source:**
 
@@ -288,7 +288,7 @@ Attached Volume: 15 GB
 
 Note: Here cpu usage is greater than 100 that means it is using more than one cpu for this process.
 
-**Network Rate: **
+**Network Rate:**
 
 Peak Rate : 613Mb
 
@@ -300,9 +300,9 @@ Top command result: [gist](https://gist.github.com/rishiloyola/273c00731e34c2132
 
 [Screen shots](https://drive.google.com/drive/folders/0B9xAhdYalMtFVFc0QVVjRS03dGM?usp=sharing)
 
-Observations**:**
+**Observations**:
 
-**- **I changed the name of one file and then tried to transfer the 10 files(each 1.1 Gb in size) of the same data set. 
+- I changed the name of one file and then tried to transfer the 10 files(each 1.1 Gb in size) of the same data set. 
 
 - I am able to transfer all the 9 files successfully.
 
@@ -412,11 +412,11 @@ VCPUs: 1 VCPU
 
 Note: Here cpu usage is greater than 100 that means it is using more than one cpu for this process.
 
-**Table Data: **[gist](https://gist.github.com/rishiloyola/f386106067dc0cdfd8bf039b03430944)
+**Table Data:** [gist](https://gist.github.com/rishiloyola/f386106067dc0cdfd8bf039b03430944)
 
 [Screen shots](https://drive.google.com/drive/folders/0B9xAhdYalMtFMFROc282Zk1nTHM?usp=sharing)
 
-**Network Rate: **
+**Network Rate:**
 
 Source-1 : source-server.cern.ch
 
@@ -444,7 +444,7 @@ Tool: iftop
 
 **Observation:**
 
-* If the host B is down then main agent throws some error and only transfers files which are situated on host A.
+- If the host B is down then main agent throws some error and only transfers files which are situated on host A.
 
 [Screen shots](https://drive.google.com/drive/folders/0B9xAhdYalMtFSWtENTVSRGdWalk?usp=sharing)
 
@@ -462,7 +462,7 @@ Attached Volume: 15 GB
 
 **Destination**: uibo-cms-03.cr.cnaf.infn.it
 
-**Code Version: **
+**Code Version:** [v01.00.05](https://github.com/vkuznet/transfer2go/tree/v01.00.05)
 
 <table>
   <tr>
@@ -512,7 +512,7 @@ Attached Volume: 15 GB
 
 Note: Here cpu usage is greater than 100 that means it is using more than one cpu for this process.
 
-**Network Rate: **
+**Network Rate:**
 
 Peak Rate : 594 Mb
 
@@ -520,7 +520,7 @@ Transferred Data : 9.11 GB
 
 Tool: iftop
 
-**Logs: **
+**Logs:**
 
 Destination: [gist](https://gist.github.com/rishiloyola/29be0af23869c2558aeb665e57860ac4)
 
@@ -536,9 +536,9 @@ Source: [gist](https://gist.github.com/rishiloyola/ea46ce6e91edfbd214b05398e8fdb
 
 **[Screen shot**s](https://drive.google.com/drive/folders/0B9xAhdYalMtFaTFjdVZsM2NNQUU?usp=sharing)
 
-Observations**:**
+**Observations**:
 
-**- **I changed the name of one file(file name: file5.root) and then tried to transfer the 10 files(each 1 Gb in size) of the same data set. 
+- I changed the name of one file(file name: file5.root) and then tried to transfer the 10 files(each 1 Gb in size) of the same data set. 
 
 - First it put it on hold for 60 seconds, then 120 seconds, 240 seconds and finally 480 seconds.
 
