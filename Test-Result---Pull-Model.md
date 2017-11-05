@@ -132,7 +132,7 @@ Tool: iftop
 
 [Screen shot](https://drive.google.com/file/d/0B9xAhdYalMtFMllROHNFN3M5LTA/view?usp=sharing)
 
-Observation:
+**Observation:**
 
 - Successfully transferred the files between source-server(VM) and [uibo-cms-03](http://uibo-cms-02) site with the completely verification using adler32 hash.
 
@@ -218,7 +218,7 @@ Transferred Data : 10 GB
 
 Tool: iftop
 
-Observation: 
+**Observation:** 
 
 - In this case, the use of bandwidth completely depends on the how golang is scheduling their go routines. 
 
