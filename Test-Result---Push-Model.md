@@ -2,7 +2,10 @@
 
 ### Test Architecture:
 
-Link to diagram : [link](https://docs.google.com/drawings/d/1_TawGpA1CbebWLZIbL3KsLP9RNSXJYqxq8QtI_Om434/edit?usp=sharing)
+![TestArchitecture](https://github.com/vkuznet/transfer2go/blob/master/static/images/test-architecture-1.png)
+<!---
+Link to diagram: [link](https://docs.google.com/drawings/d/1_TawGpA1CbebWLZIbL3KsLP9RNSXJYqxq8QtI_Om434/edit?usp=sharing)
+-->
 
 ### Resource requirements and Deployment
 
