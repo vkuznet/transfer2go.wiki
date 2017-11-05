@@ -112,7 +112,7 @@ Attached Volume: 15 GB
 </table>
 
 
-**Screenshots - ****[lin**k](https://drive.google.com/drive/folders/0B9xAhdYalMtFSnVWLVhyU1RKQnc?usp=sharing)
+**Screenshots -**[link](https://drive.google.com/drive/folders/0B9xAhdYalMtFSnVWLVhyU1RKQnc?usp=sharing)
 
 **Table Data:**
 
