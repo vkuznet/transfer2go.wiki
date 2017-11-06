@@ -1,6 +1,6 @@
 # Transfer2Go Tests - Pull Model
 
-### Resource requirements and Deployment
+#### Resource requirements and Deployment
 
 -  To perform this test we used three machines. 1) Main-agent(CERN VM) 2) Source-server  (CERN VM) 3) Destination-agent (uibo-cms-02.cr.cnaf.infn.it).
 
@@ -22,13 +22,24 @@
 
 ![SSHTunnel](https://github.com/vkuznet/transfer2go/blob/master/static/images/test-architecture-2.png)
 
-**Network monitoring tool: iftop (version 1.0pre4)**
+#### Network monitoring tool: iftop (version 1.0pre4)
 
 - Used to monitor bandwidth, latency and throughput.
 
 - How to read the information: [https://linoxide.com/monitoring-2/iftop-network-traffic/](https://linoxide.com/monitoring-2/iftop-network-traffic/)
 
----
+#### Setup
+To perform the tests we need 3 nodes, the main agent (coordinator), the source agent (which keeps our data) and destination agent (where we'll relocate the data). We define them as following:
+
+```
+mainhost=main-agent.cern.ch (Ram: 1.8 GB, Type: m2.small, Attached Volume: 15 GB, VCPUs: 1)
+sourcehost1=source-server.cern.ch (Ram: 1.8 GB, Type: m2.small, Attached Volume: 15 GB, VCPUs: 1)
+sourcehost2=source-2.cern.ch (Ram: 3.7 GB, Type: m2.medium, VCPUs: 2)
+desthost=uibo-cms-02.cr.cnaf.infn.it
+```
+
+***
+
 ### Tests
 
 ```text
@@ -38,18 +49,11 @@ represents how much time it requires on source agent and destination agent to co
 CPU time the task has used since it started.
 ```
 
-##### Test 1/2:  "TRANSFER MONITORING TEST". Check  if file arrives at destination in the same health as the original one (cksum, for example), and monitor a single transfer and its behavior, performance, CPU load on all involved machines.
-
-**Source:**
-Ram: 1.8 GB
-Type: m2.small
-Attached Volume: 15 GB
-
-**Destination:** uibo-cms-03.cr.cnaf.infn.it
+#### Test 1/2:  "TRANSFER MONITORING TEST". Check  if file arrives at destination in the same health as the original one (cksum, for example), and monitor a single transfer and its behavior, performance, CPU load on all involved machines.
 
 <table>
   <tr>
-    <td>Source (source-server)</td>
+    <td><b>sourcehost1</b></td>
     <td></td>
     <td></td>
     <td></td>
@@ -85,7 +89,7 @@ Attached Volume: 15 GB
 
 <table>
   <tr>
-    <td> Destination ( uibo-cms-03.cr.cnaf.infn.it)</td>
+    <td><b>desthost</b></td>
     <td></td>
     <td></td>
     <td></td>
