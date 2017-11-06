@@ -464,11 +464,11 @@ Tool: iftop
 
 **Source:**
 
-Host: source-server.cern.ch
-Ram: 1.8 GB
-CPU: 1
-Type: m2.small
-Attached Volume: 15 GB
+Host: source-server.cern.ch  
+Ram: 1.8 GB  
+CPU: 1  
+Type: m2.small  
+Attached Volume: 15 GB  
 
 **Destination**:
 
