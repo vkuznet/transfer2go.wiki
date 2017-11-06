@@ -147,6 +147,8 @@ Tool: iftop
 
 - The total CPU time is almost same in push and pull model.
 
+<br>
+
 #### Test3: "DATASET TEST". The next step would be to mimic a dataset (multi-file) transfer, i.e. take a bunch of random files (e.g. 10), could even be replicas of the same one but with different names, trigger a transfer of the entire set (still, on the same A->B path as in point 1), and have them all moved to destination. Monitor how the system behaves, if as expected or not (e.g. sequential? in parallel? how in parallel? who arrives first? all cksum-ok? how long did it took? any configuration change to be tried out?).
 
 <table>
@@ -218,6 +220,8 @@ Tool: iftop
 
 - Pull model transfers all the files in parallel only. RequestHandler first retrieve all the files and creates separate transfer requests for each file. Then it pass it pass all the requests to the mentioned destination. Push model has logic to transfer files one by one (Logic  - [link](https://github.com/vkuznet/transfer2go/blob/master/core/request.go#L432-L485)).
 
+<br>
+
 #### Test4: "INCOMPLETE DATASET TEST". Another step would be to redo test 3 by renaming e.g. 1 file on site A, so it cannot be found. The system is able to tell you that 9 files are transferred and the 10th is impossible?
 
 <table>
@@ -288,6 +292,8 @@ Tool: iftop
 - For the remaining one file the destination agent keeps trying to pull that file infinite time. I think so we need to stop this infinite pulling chain.
 
 - Although we didn’t successfully pass one file, the destination agent changed the request status on the main agent to "finished".
+
+<br>
 
 #### Test 5: "MULTI-SOURCE TEST". Another step - if the system allows this - would be to have e.g. 7 files on site A and 3 files on site B, and try to do the same test as point 3 (i.e. complete dataset) and move all 10 files to site C. Is the system able to understand, if 10 files are needed in C, where they are and where to pick them from? (perhaps not yet in the code?)
 
@@ -377,6 +383,8 @@ Tool: iftop
 
 - It is taking less amount of time when files are already staged.
 
+<br>
+
 #### Test 6: "Site FAILURE TEST". Same as 5, i.e. A+B transferring to C, but switch A OFF (or rename all files there). How does the system behaves?
 
 **Observation:**
@@ -385,6 +393,7 @@ Tool: iftop
 
 **Screen-shots:** [link](https://drive.google.com/drive/folders/0B9xAhdYalMtFSWtENTVSRGdWalk?usp=sharing)
 
+<br>
 
 #### Redo Test4: "INCOMPLETE DATASET TEST". Another step would be to redo test 3 by renaming e.g. 1 file on site A, so it cannot be found. The system is able to tell you that 9 files are transferred and the 10th is impossible?
 
