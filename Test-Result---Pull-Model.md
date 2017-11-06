@@ -1,8 +1,8 @@
-**Transfer2Go Tests - Pull Model**
+# Transfer2Go Tests - Pull Model
+---
+### Resource requirements and Deployment
 
-**Resource requirements and Deployment**
-
--  To perform this test I used three machines. 1) Main-agent(CERN VM) 2) Source-server  (CERN VM) 3) Destination-agent (uibo-cms-02.cr.cnaf.infn.it).
+-  To perform this test we used three machines. 1) Main-agent(CERN VM) 2) Source-server  (CERN VM) 3) Destination-agent (uibo-cms-02.cr.cnaf.infn.it).
 
 -  uibo-cms-02.cr.cnaf.infn.it is one of the grid UIs located at the INFN-CNAF Tier-1 centre of WLCG, in Bologna (Italy). Its RH version is Scientific Linux release 6.9 (Carbon). It has 36GB of RAM and 12 cores (AMD 2.6 GHz).
 
@@ -10,7 +10,7 @@
 
 -  This test requires Go 1.8.3 or more recent. Here is the manual to setup the code. [[link](https://github.com/vkuznet/transfer2go/wiki/Installation)]
 
--  For this test, I used [v01.00.02](https://github.com/vkuznet/transfer2go/releases/tag/v01.00.02) version of the code.
+-  For this test, we used [v01.00.02](https://github.com/vkuznet/transfer2go/releases/tag/v01.00.02) version of the code.
 
 -  There are already predefined config files under the test/config folder. I used HTTP protocol to transfer the data. Also, used sqlite3 database to store the catalogs and requests. 
 
@@ -28,18 +28,18 @@
 
 - How to read the information: [https://linoxide.com/monitoring-2/iftop-network-traffic/](https://linoxide.com/monitoring-2/iftop-network-traffic/)
 
-**Tests**
+---
+### Tests
 
-**Note:** Each and every test is monitored by iftop(monitor network bandwidth) and top(monitor CPU usage/memory) tools. The table data provides information about maximum CPU usage and memory usage while transferring the data. The CPU time represents how much time it requires on source agent and destination agent to complete the transfer process. It is the total CPU time the task has used since it started. 
+```
+Note: Each and every test is monitored by iftop(monitor network bandwidth) and top(monitor CPU usage/memory) tools. The table data provides information about maximum CPU usage and memory usage while transferring the data. The CPU time represents how much time it requires on source agent and destination agent to complete the transfer process. It is the total CPU time the task has used since it started. 
+```
 
-**Test 1/2:**  "TRANSFER MONITORING TEST". Check  if file arrives at destination in the same health as the original one (cksum, for example), and monitor a single transfer and its behavior, performance, CPU load on all involved machines.
+**Test 1/2:  "TRANSFER MONITORING TEST". Check  if file arrives at destination in the same health as the original one (cksum, for example), and monitor a single transfer and its behavior, performance, CPU load on all involved machines.**
 
 **Source:**
-
 Ram: 1.8 GB
-
 Type: m2.small
-
 Attached Volume: 15 GB
 
 **Destination**: uibo-cms-03.cr.cnaf.infn.it
