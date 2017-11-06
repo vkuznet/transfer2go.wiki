@@ -462,19 +462,17 @@ Tool: iftop
 
 ### Throughput Calculation
 
-**Source:**
-
+**Source:**  
 Host: source-server.cern.ch  
 Ram: 1.8 GB  
 CPU: 1  
 Type: m2.small  
 Attached Volume: 15 GB  
 
-**Destination**:
-
-Host: uibo-cms-03.cr.cnaf.infn.it
-Ram: 36GB
-Core: 12 cores
+**Destination**:  
+Host: uibo-cms-03.cr.cnaf.infn.it  
+Ram: 36GB  
+Core: 12 cores  
 
 **Data:**
 10 files of same dataset. Size of each file is 1GB.
