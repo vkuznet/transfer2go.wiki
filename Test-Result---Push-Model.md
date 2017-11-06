@@ -148,8 +148,8 @@ Note: Here memory usage is not zero but we have large amount of RAM and our Go p
 **Table Data:** [case0](https://gist.github.com/rishiloyola/80b991ec83defcfad01c15d20407ebd7), [case1](https://gist.github.com/rishiloyola/6cbc7a6a13e69b9a1e547749aa386cc6), [case2](https://gist.github.com/rishiloyola/876963f4f56a9ce340959082eb1e340b), [case3](https://gist.github.com/rishiloyola/486d8618960c80773f89b86c01a3c73a)
 
 **Network Rate:**
-Peak Rate : 886 Mb
-Transferred Data : 1 GB
+Peak Rate : 886 Mb,
+Transferred Data : 1 GB,
 Tool: iftop
 
 **Observation:**
@@ -227,20 +227,15 @@ Note: Here memory usage is not zero but we have large amount of RAM and our Go p
 **Table Data:** [link](https://gist.github.com/rishiloyola/13de389fc53eaceacbed04aa1f54e8c2)
 
 **Network Rate:**
-Pick Rate : 812 Mb
-Transferred Data : 10 GB
+Pick Rate : 812 Mb,
+Transferred Data : 10 GB,
 Tool: iftop
 
 **Observation:**
-
 - In this case, I successfully transferred 10 files, between source-server(VM) and uibo-cms-02 site,  where each belongs to the same data set and block.     
-
 - This process was transferring the files sequentially because I registered only one transfer request which for one data set. I can also transfer the same files by registering 10 different transfer requests for each of them(case 2).
-
 - In this approach we are not completely utilizing our bandwidth because we are transferring 10 files by 10 different HTTP requests.
-
 - Let’s assume our maximum transfer rate can be 850 Mb. So while transferring chunk wise sometimes one single HTTP request divides data in more than two chunks. This way it can use maximum 350 Mb(1 GB / 3 chunks). Take a look at this screen shots([link](https://drive.google.com/drive/folders/0B9xAhdYalMtFd29DeUd1MXZXUzQ?usp=sharing)). Which will help you to understand why it is not using entire bandwidth for each HTTP request.
-
 - The behaviour of the transfer was quite symmetric. First rise in transfer rate then sudden fall in rate and again jump in a rate.
 
 <br>
@@ -299,8 +294,8 @@ Note: Here memory usage is not zero but we have large amount of RAM and our Go p
 **Table Data:** [link](https://gist.github.com/rishiloyola/d1adb8e78aceb8f453bffb10ec626469)
 
 **Network Rate:**
-Pick Rate : 820 Mb
-Transferred Data : 10 GB
+Pick Rate : 820 Mb,
+Transferred Data : 10 GB,
 Tool: iftop
 
 **Observation:**
@@ -363,7 +358,7 @@ Note: Here memory usage is not zero but we have large amount of RAM and our Go p
 **Table Data:** [link](https://gist.github.com/rishiloyola/5401e48f8952018faa743304f38e2be2)
 
 **Network Rate:**
-Transferred Data : 8.1 GB
+Transferred Data : 8.1 GB,
 Tool: iftop
 
 **Observation:**
@@ -430,8 +425,8 @@ Note: Here memory usage is not zero but we have large amount of RAM and our Go p
 **Table Data:** [link](https://gist.github.com/rishiloyola/ddf44568acc316b445f4888d06aecee2)
 
 **Network Rate:**
-Pick Rate : 828 Mb
-Transferred Data : 11 GB
+Pick Rate : 828 Mb,
+Transferred Data : 11 GB,
 Tool: iftop
 
 **Observation:**
