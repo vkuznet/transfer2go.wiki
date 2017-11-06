@@ -35,7 +35,7 @@ To perform the tests we need 3 nodes, the main agent (coordinator), the source a
 mainhost=main-agent.cern.ch (Ram: 1.8 GB, Type: m2.small, Attached Volume: 15 GB, VCPUs: 1)
 sourcehost1=source-server.cern.ch (Ram: 1.8 GB, Type: m2.small, Attached Volume: 15 GB, VCPUs: 1)
 sourcehost2=source-2.cern.ch (Ram: 3.7 GB, Type: m2.medium, VCPUs: 2)
-desthost=uibo-cms-02.cr.cnaf.infn.it
+desthost=uibo-cms-02.cr.cnaf.infn.it (VCPUs: 12, Ram: 35 GB)
 ```
 
 ***
@@ -124,8 +124,8 @@ CPU time the task has used since it started.
 **Screenshots -** [link](https://drive.google.com/drive/folders/0B9xAhdYalMtFSnVWLVhyU1RKQnc?usp=sharing)
 
 **Table Data:**
-Case-1 - [link](https://gist.github.com/rishiloyola/adcc222ce92ca5e1a28a4fa96d3652cd)
-Case-2  - [link](https://gist.github.com/rishiloyola/f994a433affef7b97554edba69ba340d)
+Case-1 - [link](https://gist.github.com/rishiloyola/adcc222ce92ca5e1a28a4fa96d3652cd),
+Case-2  - [link](https://gist.github.com/rishiloyola/f994a433affef7b97554edba69ba340d),
 Case-3  - [link](https://gist.github.com/rishiloyola/7e0386ffc8b0f822a18963a9098ed907)
 
 **Network Rate:**
@@ -147,18 +147,11 @@ Tool: iftop
 
 - The total CPU time is almost same in push and pull model.
 
-**Test3: "DATASET TEST". The next step would be to mimic a dataset (multi-file) transfer, i.e. take a bunch of random files (e.g. 10), could even be replicas of the same one but with different names, trigger a transfer of the entire set (still, on the same A->B path as in point 1), and have them all moved to destination. Monitor how the system behaves, if as expected or not (e.g. sequential? in parallel? how in parallel? who arrives first? all cksum-ok? how long did it took? any configuration change to be tried out?).**
-
-**Source:**
-Ram: 1.8 GB
-Type: m2.small
-Attached Volume: 15 GB
-
-**Destination**: uibo-cms-02.cr.cnaf.infn.it
+#### Test3: "DATASET TEST". The next step would be to mimic a dataset (multi-file) transfer, i.e. take a bunch of random files (e.g. 10), could even be replicas of the same one but with different names, trigger a transfer of the entire set (still, on the same A->B path as in point 1), and have them all moved to destination. Monitor how the system behaves, if as expected or not (e.g. sequential? in parallel? how in parallel? who arrives first? all cksum-ok? how long did it took? any configuration change to be tried out?).
 
 <table>
   <tr>
-    <td>Source (source-server)</td>
+    <td><b>sourcehost1</b></td>
     <td></td>
     <td></td>
     <td></td>
@@ -182,7 +175,7 @@ Attached Volume: 15 GB
 
 <table>
   <tr>
-    <td> Destination ( uibo-cms-02.cr.cnaf.infn.it)</td>
+    <td><b>desthost</td>
     <td></td>
     <td></td>
     <td></td>
@@ -225,18 +218,11 @@ Tool: iftop
 
 - Pull model transfers all the files in parallel only. RequestHandler first retrieve all the files and creates separate transfer requests for each file. Then it pass it pass all the requests to the mentioned destination. Push model has logic to transfer files one by one (Logic  - [link](https://github.com/vkuznet/transfer2go/blob/master/core/request.go#L432-L485)).
 
-**Test4:** "INCOMPLETE DATASET TEST". Another step would be to redo test 3 by renaming e.g. 1 file on site A, so it cannot be found. The system is able to tell you that 9 files are transferred and the 10th is impossible?
-
-**Source:**
-Ram: 1.8 GB
-Type: m2.small
-Attached Volume: 15 GB
-
-**Destination**: uibo-cms-03.cr.cnaf.infn.it
+#### Test4: "INCOMPLETE DATASET TEST". Another step would be to redo test 3 by renaming e.g. 1 file on site A, so it cannot be found. The system is able to tell you that 9 files are transferred and the 10th is impossible?
 
 <table>
   <tr>
-    <td>Source (source-server)</td>
+    <td><b>sourcehost1</b></td>
     <td></td>
     <td></td>
     <td></td>
@@ -260,7 +246,7 @@ Attached Volume: 15 GB
 
 <table>
   <tr>
-    <td> Destination (uibo-cms-03.cr.cnaf.infn.it)</td>
+    <td> <b>desthost</b></td>
     <td></td>
     <td></td>
     <td></td>
@@ -303,25 +289,11 @@ Tool: iftop
 
 - Although we didn’t successfully pass one file, the destination agent changed the request status on the main agent to "finished".
 
-**Test 5: "MULTI-SOURCE TEST". Another step - if the system allows this - would be to have e.g. 7 files on site A and 3 files on site B, and try to do the same test as point 3 (i.e. complete dataset) and move all 10 files to site C. Is the system able to understand, if 10 files are needed in C, where they are and where to pick them from? (perhaps not yet in the code?)**
-
-**Two Sources:**
-
-1. source-server.cern.ch
-Ram: 1.8 GB
-Type: m2.small
-Attached Volume: 15 GB
-VCPUs: 1 VCPU
-2. source2.cern.ch
-	Ram: 3.7GB
-	Type: m2.medium
-	VCPUs: 2 VCPU
-
-**Destination**: uibo-cms-03.cr.cnaf.infn.it (VCPUs: 12, Ram: 35 GB)
+#### Test 5: "MULTI-SOURCE TEST". Another step - if the system allows this - would be to have e.g. 7 files on site A and 3 files on site B, and try to do the same test as point 3 (i.e. complete dataset) and move all 10 files to site C. Is the system able to understand, if 10 files are needed in C, where they are and where to pick them from? (perhaps not yet in the code?)
 
 <table>
   <tr>
-    <td>Source-1 (source-server.cern.ch)</td>
+    <td><b>sourcehost1</b></td>
     <td></td>
     <td></td>
     <td></td>
@@ -345,7 +317,7 @@ VCPUs: 1 VCPU
 
 <table>
   <tr>
-    <td> Source-2 (source-2.cern.ch)</td>
+    <td><b>sourcehost2</b></td>
     <td></td>
     <td></td>
     <td></td>
@@ -367,7 +339,7 @@ VCPUs: 1 VCPU
 
 <table>
   <tr>
-    <td> Destination (uibo-cms-03.cr.cnaf.infn.it)</td>
+    <td><b>desthost</b></td>
     <td></td>
     <td></td>
     <td></td>
@@ -405,7 +377,7 @@ Tool: iftop
 
 - It is taking less amount of time when files are already staged.
 
-**Test 6: "Site FAILURE TEST". Same as 5, i.e. A+B transferring to C, but switch A OFF (or rename all files there). How does the system behaves?**
+#### Test 6: "Site FAILURE TEST". Same as 5, i.e. A+B transferring to C, but switch A OFF (or rename all files there). How does the system behaves?
 
 **Observation:**
 
@@ -414,20 +386,13 @@ Tool: iftop
 **Screen-shots:** [link](https://drive.google.com/drive/folders/0B9xAhdYalMtFSWtENTVSRGdWalk?usp=sharing)
 
 
-**Redo Test4: "INCOMPLETE DATASET TEST". Another step would be to redo test 3 by renaming e.g. 1 file on site A, so it cannot be found. The system is able to tell you that 9 files are transferred and the 10th is impossible?**
-
-**Source:**
-Ram: 1.8 GB
-Type: m2.small
-Attached Volume: 15 GB
-
-**Destination**: uibo-cms-03.cr.cnaf.infn.it
+#### Redo Test4: "INCOMPLETE DATASET TEST". Another step would be to redo test 3 by renaming e.g. 1 file on site A, so it cannot be found. The system is able to tell you that 9 files are transferred and the 10th is impossible?
 
 **Code Version:** [v01.00.05](https://github.com/vkuznet/transfer2go/tree/v01.00.05)
 
 <table>
   <tr>
-    <td>Source (source-server)</td>
+    <td><b>sourcehost1</b></td>
     <td></td>
     <td></td>
     <td></td>
@@ -451,7 +416,7 @@ Attached Volume: 15 GB
 
 <table>
   <tr>
-    <td> Destination (uibo-cms-03.cr.cnaf.infn.it)</td>
+    <td><b>desthost</b></td>
     <td></td>
     <td></td>
     <td></td>
