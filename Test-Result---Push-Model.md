@@ -49,14 +49,10 @@ desthost=uibo-cms-02.cr.cnaf.infn.it (VCPUs: 12, Ram: 35 GB)
 #### Tests
 
 ```
-Note: Each and every test is monitored by
-iftop(monitor network bandwidth) and top(monitor
-CPU usage/memory) tools. The table data provides
-information about maximum CPU usage and memory
-usage while transferring the data. The CPU time
-represents how much time it requires on source
-agent and destination agent to complete the
-transfer process. It is the total CPU time the task has used since it started.
+Note: Each and every test is monitored by iftop(monitor network bandwidth) and top(monitors CPU usage/memory) tools. 
+The table data provides information about maximum CPU usage and memory usage while transferring the data. 
+The CPU time represents how much time it requires on source agent and destination agent to complete the transfer process. 
+It is the total CPU time the task has used since it started.
 ```
 
 <br>
