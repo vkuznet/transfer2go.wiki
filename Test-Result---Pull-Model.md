@@ -12,7 +12,7 @@
 
 -  For this test, we used [v01.00.02](https://github.com/vkuznet/transfer2go/releases/tag/v01.00.02) version of the code.
 
--  There are already predefined config files under the test/config folder. I used HTTP protocol to transfer the data. Also, used sqlite3 database to store the catalogs and requests.
+-  There are already predefined config files under the test/config folder. We used HTTP protocol to transfer the data. Also, used sqlite3 database to store the catalogs and requests.
 
 -  Here is the schema of created db. [[link](https://github.com/vkuznet/transfer2go/blob/master/static/sql/sqlite3/schema.sql)]
 
@@ -289,7 +289,7 @@ Tool: iftop
 
 - 9 files were transferred successfully.
 
-- For the remaining one file the destination agent keeps trying to pull that file infinite time. I think so we need to stop this infinite pulling chain.
+- For the remaining one file the destination agent keeps trying to pull that file N times (configurable) and gives up.
 
 - Although we didn’t successfully pass one file, the destination agent changed the request status on the main agent to "finished".
 
@@ -379,7 +379,7 @@ Tool: iftop
 
 **Observation:**
 
-- We have successfully transferred files from two sources to the one destination. In this case I had one source-2.cern.ch(contains 3 files) site and source-server.cern.ch(contains 7 files) as sources.
+- We have successfully transferred files from two sources to the one destination. In this case we have one source-2.cern.ch (3 files) site and source-server.cern.ch (7 files) as sources.
 
 - It is taking less amount of time when files are already staged.
 
@@ -709,7 +709,7 @@ Note: Below mentioned throughput is measured in parallel mode. The overall throu
 #### Sequential Transfer
 
 ```
-Note: I am transferring one by one files of different sizes. In this case the throughput of that transfers process can be equivalent to the overall system’s throughput.
+Note: We transferred files of different sizes one by one. In this case the throughput of that transfers process can be equivalent to the overall system’s throughput.
 ```
 
 **Pull Model**
