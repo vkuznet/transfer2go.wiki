@@ -27,6 +27,8 @@ Link to diagram: [link](https://docs.google.com/drawings/d/1_TawGpA1CbebWLZIbL3K
 
 - For this test, VMs are behind the CERN firewall so we need to make a ssh tunnel between the destination-source and destination-main agent.
 
+- Original text for this test can be found [here](https://docs.google.com/document/d/1UUXQIuef8_UTwpABDfjiW934P9RrVEWJMcknIKqRZ8A/edit)
+
 ### Network monitoring tool: iftop (version 1.0pre4)
 
 - Used to monitor bandwidth, latency and throughput.
