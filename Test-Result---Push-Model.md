@@ -367,8 +367,6 @@ Tool: iftop
 - Checkout the errors it is throwing by source agent over here. [Link](https://drive.google.com/file/d/0B9xAhdYalMtFR2I3a0VuTHdCUTg/view?usp=sharing)
 - Need to add some method or field to notify about these untransferred files. Our agent showing that transfer request is finished instead of showing error for some files.
 
-![image alt text](image_0.png)
-
 <br>
 
 #### Test 5: "MULTI-SOURCE TEST". Another step - if the system allows this - would be to have e.g. 7 files on site A and 3 files on site B, and try to do the same test as point 3 (i.e. complete dataset) and move all 10 files to site C. Is the system able to understand, if 10 files are needed in C, where they are and where to pick them from? (perhaps not yet in the code?)
