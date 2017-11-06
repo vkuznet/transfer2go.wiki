@@ -16,6 +16,8 @@
 
 -  Here is the schema of created db. [[link](https://github.com/vkuznet/transfer2go/blob/master/static/sql/sqlite3/schema.sql)]
 
+- Original text for this test can be found [here](https://docs.google.com/document/d/1a4WXlVuAAjPQPYLcIajorJzrGWQFhldo8TQH82N0MxE/edit)
+
 - After the setup, build and run the agents on each of these three machines. [Start](https://github.com/vkuznet/transfer2go/blob/master/test/config/main.json#L12) the main agent in pull based model. Register source and destination agent with the main agent.
 
 - For this test, VMs are behind the CERN firewall therefor we used a ssh tunnel between the destination-source and destination-main agent.
