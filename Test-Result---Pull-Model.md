@@ -488,14 +488,14 @@ Core: 12 cores
 **Data:**
 10 files of same dataset. Size of each file is 1GB.
 
+#### Parallel Transfer
+
 ```
 Note: Below mentioned throughput is measured in parallel mode. The overall throughput is greater than the throughput 
 of a single file. In the pull model data is bypassing through the ssh tunnel. There is one ssh tunnel require while 
 pulling the data from source agent. While in push model source agent is directly pushing the data to destination 
 agent i.e. without using the ssh tunnel.
 ```
-
-#### Parallel Transfer
 
 <table>
   <tr>
