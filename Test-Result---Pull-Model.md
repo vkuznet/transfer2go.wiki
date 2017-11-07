@@ -49,9 +49,10 @@ Visit this [page](https://github.com/vkuznet/transfer2go/wiki/Test-setup) for th
 ```text
 Note: Each and every test is monitored by iftop (monitor network bandwidth)
 and top(monitor CPU usage/memory) tools. The table data provides information
-about maximum CPU usage and memory usage while transferring the data. The CPU time
-represents how much time it requires on source agent and destination agent to
-complete the transfer process. It is the total CPU time the task has used since it started.
+about maximum CPU usage and memory usage while transferring the data.
+The CPU time represents how much time it requires on source agent and
+destination agent to complete the transfer process. It is the total CPU 
+time the task has used since it started.
 ```
 
 #### Test 1/2:  "TRANSFER MONITORING TEST". Check  if file arrives at destination in the same health as the original one (cksum, for example), and monitor a single transfer and its behavior, performance, CPU load on all involved machines.
