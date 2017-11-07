@@ -48,7 +48,7 @@ Visit this [page](https://github.com/vkuznet/transfer2go/wiki/Test-setup) for th
 
 ***
 
-#### Tests
+### Tests
 
 ```
 Note: Each and every test is monitored by iftop(monitor network bandwidth) and top(monitors CPU usage/memory) tools.
@@ -622,7 +622,10 @@ Core: 12 cores
 #### Parallel Transfer
 
 ```
-Note: Below mentioned throughput is measured in parallel mode. The overall throughput is greater than the throughput of a single file. In the pull model data is bypassing through the ssh tunnel. There is one ssh tunnel require while pulling the data from source agent. While in push model source agent is directly pushing the data to destination agent i.e. without using the ssh tunnel.
+Note: Below mentioned throughput is measured in parallel mode. The overall throughput is greater than the throughput of a 
+single file. In the pull model data is bypassing through the ssh tunnel. There is one ssh tunnel require while pulling the
+data from source agent. While in push model source agent is directly pushing the data to destination agent i.e. without
+using the ssh tunnel.
 ```
 
 <table>
