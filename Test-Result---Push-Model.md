@@ -37,8 +37,8 @@ Link to diagram: [link](https://docs.google.com/drawings/d/1_TawGpA1CbebWLZIbL3K
 To perform the tests we need 4 nodes, the main agent (coordinator), the source agent (which keeps our data) and destination agent (where we'll relocate the data). We define them as following:
 
 ```
-mainhost=main-agent.cern.ch (Ram: 1.8 GB, Type: m2.small, Attached Volume: 15 GB, VCPUs: 1)
-sourcehost1=source-server.cern.ch (Ram: 1.8 GB, Type: m2.small, Attached Volume: 15 GB, VCPUs: 1)
+mainhost=main-agent.cern.ch (Ram: 1.8 GB, Type: m2.small, VCPUs: 1)
+sourcehost1=source-server.cern.ch (Ram: 1.8 GB, Attached Volume: 15 GB, VCPUs: 1)
 sourcehost2=source-2.cern.ch (Ram: 3.7 GB, Type: m2.medium, VCPUs: 2)
 sourcehost3=uibo-cms-03.cr.cnaf.infn.it (VCPUs: 12, Ram: 35 GB)
 desthost=uibo-cms-02.cr.cnaf.infn.it (VCPUs: 12, Ram: 35 GB)
