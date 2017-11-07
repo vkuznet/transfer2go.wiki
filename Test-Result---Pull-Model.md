@@ -47,10 +47,11 @@ Visit this [page](https://github.com/vkuznet/transfer2go/wiki/Test-setup) for th
 ### Tests
 
 ```text
-Note: Each and every test is monitored by iftop(monitor network bandwidth) and top(monitor CPU usage/memory) tools.
-The table data provides information about maximum CPU usage and memory usage while transferring the data. The CPU time
-represents how much time it requires on source agent and destination agent to complete the transfer process. It is the total
-CPU time the task has used since it started.
+Note: Each and every test is monitored by iftop (monitor network bandwidth)
+and top(monitor CPU usage/memory) tools. The table data provides information
+about maximum CPU usage and memory usage while transferring the data. The CPU time
+represents how much time it requires on source agent and destination agent to
+complete the transfer process. It is the total CPU time the task has used since it started.
 ```
 
 #### Test 1/2:  "TRANSFER MONITORING TEST". Check  if file arrives at destination in the same health as the original one (cksum, for example), and monitor a single transfer and its behavior, performance, CPU load on all involved machines.
@@ -200,7 +201,8 @@ Tool: iftop
 
 
 ```text
-Note: Here cpu usage is greater than 100 that means it is using more than one cpu for this process.
+Note: Here cpu usage is greater than 100 that means it is using
+more than one cpu for this process.
 ```
 
 **screen-shots:** [link](https://drive.google.com/drive/folders/0B9xAhdYalMtFWmU1RWxPaUNxUHM?usp=sharing)
@@ -273,7 +275,8 @@ Tool: iftop
 
 
 ```
-Note: Here cpu usage is greater than 100 that means it is using more than one cpu for this process.
+Note: Here cpu usage is greater than 100 that means it is using 
+more than one cpu for this process.
 ```
 
 **Network Rate:**
@@ -367,7 +370,8 @@ Tool: iftop
 </table>
 
 ```
-Note: Here cpu usage is greater than 100 that means it is using more than one cpu for this process.
+Note: Here cpu usage is greater than 100 that means it is using 
+more than one cpu for this process.
 ```
 
 **Table Data:** [link](https://gist.github.com/rishiloyola/f386106067dc0cdfd8bf039b03430944)
@@ -447,7 +451,8 @@ Tool: iftop
 </table>
 
 ```
-Note: Here cpu usage is greater than 100 that means it is using more than one cpu for this process.
+Note: Here cpu usage is greater than 100 that means it is using 
+more than one cpu for this process.
 ```
 
 **Network Rate:**
@@ -491,9 +496,12 @@ Core: 12 cores
 #### Parallel Transfer
 
 ```
-Note: Below mentioned throughput is measured in parallel mode. The overall throughput is greater than the throughput 
-of a single file. In the pull model data is bypassing through the ssh tunnel. There is one ssh tunnel require while 
-pulling the data from source agent. While in push model source agent is directly pushing the data to destination 
+Note: Below mentioned throughput is measured in parallel mode.
+The overall throughput is greater than the throughput 
+of a single file. In the pull model data is bypassing through 
+the ssh tunnel. There is one ssh tunnel require while 
+pulling the data from source agent. While in push model source 
+agent is directly pushing the data to destination 
 agent i.e. without using the ssh tunnel.
 ```
 
@@ -604,7 +612,8 @@ agent i.e. without using the ssh tunnel.
 #### Sequential Transfer
 
 ```
-Note: We transferred files of different sizes one by one. In this case the throughput of that transfers 
+Note: We transferred files of different sizes one by one.
+In this case the throughput of that transfers 
 process can be equivalent to the overall system’s throughput.
 ```
 
