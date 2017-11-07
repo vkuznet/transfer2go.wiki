@@ -305,7 +305,7 @@ Tool: iftop
 <br>
 
 #### Test 5: "MULTI-SOURCE TEST".
-_Transfer from multiple sites, e.g. 7 files on site A and 3 files on site B, and try to do the same test as point 3 (i.e. complete dataset) and move all 10 files to site C. Is the system able to understand, if 10 files are needed in C, where they are and where to pick them from? (perhaps not yet in the code?)_
+_Transfer files from multiple sites, e.g. 7 files on site A and 3 files on site B, and try to do the same test as point 3 (i.e. complete dataset) and move all 10 files to site C. Is the system able to understand, if 10 files are needed in C, where they are and where to pick them from? (perhaps not yet in the code?)_
 
 <table>
   <tr>
