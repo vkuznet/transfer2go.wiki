@@ -619,6 +619,8 @@ Core: 12 cores
 **Data:**
 10 files of same dataset. Size of each file is 1GB.
 
+**Code Version:** [v01.00.05](https://github.com/vkuznet/transfer2go/tree/v01.00.05)
+
 #### Parallel Transfer
 
 ```
