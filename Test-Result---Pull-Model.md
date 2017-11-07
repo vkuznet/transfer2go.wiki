@@ -16,7 +16,7 @@
 
 -  Here is the schema of created db. [[link](https://github.com/vkuznet/transfer2go/blob/master/static/sql/sqlite3/schema.sql)]
 
-- Original text for this test can be found [here](https://docs.google.com/document/d/1a4WXlVuAAjPQPYLcIajorJzrGWQFhldo8TQH82N0MxE/edit)
+- Original text for this test can be found [here](https://docs.google.com/document/d/1a4WXlVuAAjPQPYLcIajorJzrGWQFhldo8TQH82N0MxE/edit?usp=sharing)
 
 - After the setup, build and run the agents on each of these three machines. [Start](https://github.com/vkuznet/transfer2go/blob/master/test/config/main.json#L12) the main agent in pull based model. Register source and destination agent with the main agent.
 
@@ -28,7 +28,7 @@
 
 - Used to monitor bandwidth, latency and throughput.
 
-- How to read the information: [https://linoxide.com/monitoring-2/iftop-network-traffic/](https://linoxide.com/monitoring-2/iftop-network-traffic/)
+- How to read the information using this tool: [https://linoxide.com/monitoring-2/iftop-network-traffic/](https://linoxide.com/monitoring-2/iftop-network-traffic/)
 
 #### Setup
 To perform the tests we need 3 nodes, the main agent (coordinator), the source agent (which keeps our data) and destination agent (where we'll relocate the data). We define them as following:
@@ -39,6 +39,8 @@ sourcehost1=source-server.cern.ch (Ram: 1.8 GB, Type: m2.small, Attached Volume:
 sourcehost2=source-2.cern.ch (Ram: 3.7 GB, Type: m2.medium, VCPUs: 2)
 desthost=uibo-cms-02.cr.cnaf.infn.it (VCPUs: 12, Ram: 35 GB)
 ```
+
+Visit this [page](https://github.com/vkuznet/transfer2go/wiki/Test-setup) for the detailed setup guide.
 
 ***
 
@@ -126,9 +128,7 @@ CPU time the task has used since it started.
 **Screenshots -** [link](https://drive.google.com/drive/folders/0B9xAhdYalMtFSnVWLVhyU1RKQnc?usp=sharing)
 
 **Table Data:**
-Case-1 - [link](https://gist.github.com/rishiloyola/adcc222ce92ca5e1a28a4fa96d3652cd),
-Case-2  - [link](https://gist.github.com/rishiloyola/f994a433affef7b97554edba69ba340d),
-Case-3  - [link](https://gist.github.com/rishiloyola/7e0386ffc8b0f822a18963a9098ed907)
+[case1](https://gist.github.com/rishiloyola/adcc222ce92ca5e1a28a4fa96d3652cd), [case2](https://gist.github.com/rishiloyola/f994a433affef7b97554edba69ba340d), [case2](https://gist.github.com/rishiloyola/7e0386ffc8b0f822a18963a9098ed907)
 
 **Network Rate:**
 Peak Rate : 475 Mb
@@ -137,15 +137,15 @@ Tool: iftop
 
 **Observation:**
 
-- Successfully transferred the files between source-server(VM) and [uibo-cms-03](http://uibo-cms-02) site with the completely verification using adler32 hash.
+- Successfully transferred the files between sourcehost1(VM) and desthost site with the completely verification using adler32 hash.
 
 - Did the measurement of CPU and memory usage using top command.
 
-- The data during the transfer process is passed through the ssh tunnel. There are basically two ssh tunnels one is between source-server and [uibo-cms-03.cr.cnaf.infn.it](http://uibo-cms-02.cr.cnaf.infn.it)(IP: 131.154.141.247), another one between source-server and [uibo-cms-02.cr.cnaf.infn.it](http://uibo-cms-02.cr.cnaf.infn.it)(main-agent).
+- The data during the transfer process is passed through the ssh tunnel. There are basically two ssh tunnels one is between sourcehost1 and desthost, another one between mainhost and desthost.
 
 - In the table CPU (%) and MEM % are representing maximum threshold.
 
-- In this model destination-agent is using more memory as compared to the push model’s destination agent.
+- In this model desthost is using more memory as compared to the push model’s destination agent.
 
 - The total CPU time is almost same in push and pull model.
 
@@ -220,7 +220,7 @@ Tool: iftop
 
 - There was sudden drop while transferring files because files were not staged. So the agent was on hold for a min.
 
-- Pull model transfers all the files in parallel only. RequestHandler first retrieve all the files and creates separate transfer requests for each file. Then it pass it pass all the requests to the mentioned destination. Push model has logic to transfer files one by one (Logic  - [link](https://github.com/vkuznet/transfer2go/blob/master/core/request.go#L432-L485)).
+- Pull model transfers all the files in parallel only. RequestHandler first retrieve all the files and creates separate transfer requests for each file. Then it passes all the requests to the mentioned destinations. Push model has logic to transfer files one by one (Logic  - [link](https://github.com/vkuznet/transfer2go/blob/master/core/request.go#L432-L485)).
 
 <br>
 
@@ -293,7 +293,7 @@ Tool: iftop
 
 - For the remaining one file the destination agent keeps trying to pull that file N times (configurable) and gives up.
 
-- Although we didn’t successfully pass one file, the destination agent changed the request status on the main agent to "finished".
+- Although we didn’t successfully transfer one file, the destination agent changed the request status on the main agent to "finished".
 
 <br>
 
@@ -600,114 +600,6 @@ Note: Below mentioned throughput is measured in parallel mode. The overall throu
   </tr>
 </table>
 
-
-**Push Model**
-
-<table>
-  <tr>
-    <td>File Name</td>
-    <td>Start Time
-(sec)</td>
-    <td>End Time
-(sec)</td>
-    <td>Total Time
-(sec)</td>
-    <td>Throughput
-(MB/s)</td>
-    <td>Throughput
-(Mb/s)</td>
-  </tr>
-  <tr>
-    <td>file1.root</td>
-    <td>1509217078</td>
-    <td>1509217842</td>
-    <td>764</td>
-    <td>1.28</td>
-    <td>10.24</td>
-  </tr>
-  <tr>
-    <td>file2.root</td>
-    <td>1509217078</td>
-    <td>1509217891</td>
-    <td>813</td>
-    <td>1.26</td>
-    <td>10.08</td>
-  </tr>
-  <tr>
-    <td>file3.root</td>
-    <td>1509217078</td>
-    <td>1509217645</td>
-    <td>567</td>
-    <td>1.81</td>
-    <td>14.48</td>
-  </tr>
-  <tr>
-    <td>file4.root</td>
-    <td>1509217078</td>
-    <td>1509217609</td>
-    <td>531</td>
-    <td>1.93</td>
-    <td>15.44</td>
-  </tr>
-  <tr>
-    <td>file5.root</td>
-    <td>1509217078</td>
-    <td>1509217785</td>
-    <td>707</td>
-    <td>1.45</td>
-    <td>11.6</td>
-  </tr>
-  <tr>
-    <td>file6.root</td>
-    <td>1509217078</td>
-    <td>1509217766</td>
-    <td>688</td>
-    <td>1.49</td>
-    <td>11.92</td>
-  </tr>
-  <tr>
-    <td>file7.root</td>
-    <td>1509217078</td>
-    <td>1509217722</td>
-    <td>644</td>
-    <td>1.59</td>
-    <td>12.72</td>
-  </tr>
-  <tr>
-    <td>file8.root</td>
-    <td>1509217078</td>
-    <td>1509217878</td>
-    <td>800</td>
-    <td>1.26</td>
-    <td>10.08</td>
-  </tr>
-  <tr>
-    <td>file9.root</td>
-    <td>1509217078</td>
-    <td>1509217785</td>
-    <td>707</td>
-    <td>1.34</td>
-    <td>10.72</td>
-  </tr>
-  <tr>
-    <td>file10.root</td>
-    <td>1509217078</td>
-    <td>1509217757</td>
-    <td>679</td>
-    <td>1.51</td>
-    <td>12.08</td>
-  </tr>
-  <tr>
-    <td>Sum of Throughput(Mb/s): 119.36     </td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-  </tr>
-</table>
-
-
 #### Sequential Transfer
 
 ```
@@ -745,40 +637,5 @@ Note: We transferred files of different sizes one by one. In this case the throu
     <td>367</td>
     <td>8.4</td>
     <td>67.2</td>
-  </tr>
-</table>
-
-
-**Push Model**
-
-<table>
-  <tr>
-    <td>File Size</td>
-    <td>StartTime
-(sec)</td>
-    <td>EndTime
-(sec)</td>
-    <td>Total Time
-(sec)</td>
-    <td>Throughput
-(MB/s)</td>
-    <td>Throughput
-(Mb/s)</td>
-  </tr>
-  <tr>
-    <td>1 GB</td>
-    <td>1509271362</td>
-    <td>1509271477</td>
-    <td>115</td>
-    <td>8.95</td>
-    <td>71.6</td>
-  </tr>
-  <tr>
-    <td>3 GB</td>
-    <td>1509270793</td>
-    <td>1509271150</td>
-    <td>357</td>
-    <td>8.64</td>
-    <td>69.12</td>
   </tr>
 </table>
