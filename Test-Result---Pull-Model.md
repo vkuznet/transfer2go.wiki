@@ -35,7 +35,7 @@ To perform the tests we need 3 nodes, the main agent (coordinator), the source a
 
 ```
 mainhost=main-agent.cern.ch (Ram: 1.8 GB, Type: m2.small, Attached Volume: 15 GB, VCPUs: 1)
-sourcehost1=source-server.cern.ch (Ram: 1.8 GB, Type: m2.small, Attached Volume: 15 GB, VCPUs: 1)
+sourcehost1=source-server.cern.ch (Ram: 1.8 GB, Attached Volume: 15 GB, VCPUs: 1)
 sourcehost2=source-2.cern.ch (Ram: 3.7 GB, Type: m2.medium, VCPUs: 2)
 desthost=uibo-cms-02.cr.cnaf.infn.it (VCPUs: 12, Ram: 35 GB)
 ```
