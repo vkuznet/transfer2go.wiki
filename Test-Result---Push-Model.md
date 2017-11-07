@@ -51,9 +51,11 @@ Visit this [page](https://github.com/vkuznet/transfer2go/wiki/Test-setup) for th
 ### Tests
 
 ```
-Note: Each and every test is monitored by iftop(monitor network bandwidth) and top(monitors CPU usage/memory) tools.
-The table data provides information about maximum CPU usage and memory usage while transferring the data.
-The CPU time represents how much time it requires on source agent and destination agent to complete the transfer process.
+Note: Each and every test is monitored by iftop (monitor network bandwidth)
+and top(monitors CPU usage/memory) tools. The table data provides information
+about maximum CPU usage and memory usage while transferring the data.
+The CPU time represents how much time it requires on source agent and 
+destination agent to complete the transfer process.
 It is the total CPU time the task has used since it started.
 ```
 
@@ -144,7 +146,8 @@ It is the total CPU time the task has used since it started.
 
 
 ```
-Note: Here memory usage is not zero but we have large amount of RAM and our Go program uses significant amount of memory.
+Note: Here memory usage is not zero but we have large amount of RAM
+and our Go program uses significant amount of memory.
 ```
 
 **Table Data:** [case0](https://gist.github.com/rishiloyola/80b991ec83defcfad01c15d20407ebd7), [case1](https://gist.github.com/rishiloyola/6cbc7a6a13e69b9a1e547749aa386cc6), [case2](https://gist.github.com/rishiloyola/876963f4f56a9ce340959082eb1e340b), [case3](https://gist.github.com/rishiloyola/486d8618960c80773f89b86c01a3c73a)
@@ -223,7 +226,8 @@ Tool: iftop
 
 
 ```
-Note: Here memory usage is not zero but we have large amount of RAM and our Go program uses significant amount of memory.
+Note: Here memory usage is not zero but we have large amount of RAM
+and our Go program uses significant amount of memory.
 ```
 
 **Table Data:** [link](https://gist.github.com/rishiloyola/13de389fc53eaceacbed04aa1f54e8c2)
@@ -290,7 +294,8 @@ Tool: iftop
 </table>
 
 ```
-Note: Here memory usage is not zero but we have large amount of RAM and our Go program uses significant amount of memory.
+Note: Here memory usage is not zero but we have large amount of RAM
+and our Go program uses significant amount of memory.
 ```
 
 **Table Data:** [link](https://gist.github.com/rishiloyola/d1adb8e78aceb8f453bffb10ec626469)
@@ -354,7 +359,8 @@ Tool: iftop
 </table>
 
 ```
-Note: Here memory usage is not zero but we have large amount of RAM and our Go program uses significant amount of memory.
+Note: Here memory usage is not zero but we have large amount of RAM
+and our Go program uses significant amount of memory.
 ```
 
 **Table Data:** [link](https://gist.github.com/rishiloyola/5401e48f8952018faa743304f38e2be2)
@@ -419,7 +425,8 @@ Tool: iftop
 </table>
 
 ```
-Note: Here memory usage is not zero but we have large amount of RAM and our Go program uses significant amount of memory.
+Note: Here memory usage is not zero but we have large amount of RAM
+and our Go program uses significant amount of memory.
 ```
 
 **Table Data:** [link](https://gist.github.com/rishiloyola/ddf44568acc316b445f4888d06aecee2)
@@ -624,9 +631,12 @@ Core: 12 cores
 #### Parallel Transfer
 
 ```
-Note: Below mentioned throughput is measured in parallel mode. The overall throughput is greater than the throughput of a 
-single file. In the pull model data is bypassing through the ssh tunnel. There is one ssh tunnel require while pulling the
-data from source agent. While in push model source agent is directly pushing the data to destination agent i.e. without
+Note: Below mentioned throughput is measured in parallel mode.
+The overall throughput is greater than the throughput of a 
+single file. In the pull model data is bypassing through the
+ssh tunnel. There is one ssh tunnel require while pulling the
+data from source agent. While in push model source agent is 
+directly pushing the data to destination agent i.e. without
 using the ssh tunnel.
 ```
 
@@ -738,7 +748,9 @@ using the ssh tunnel.
 #### Sequential Transfer
 
 ```
-Note: We transferred files of different sizes one by one. In this case the throughput of that transfers process can be equivalent to the overall system’s throughput.
+Note: We transferred files of different sizes one by one.
+In this case the throughput of that transfers process can be
+equivalent to the overall system’s throughput.
 ```
 
 <table>
