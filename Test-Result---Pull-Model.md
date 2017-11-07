@@ -55,7 +55,8 @@ destination agent to complete the transfer process. It is the total CPU
 time the task has used since it started.
 ```
 
-#### Test 1/2:  "TRANSFER MONITORING TEST". Check  if file arrives at destination in the same health as the original one (cksum, for example), and monitor a single transfer and its behavior, performance, CPU load on all involved machines.
+#### Test 1/2:  "TRANSFER MONITORING TEST".
+_Check  if file arrives at destination in the same health as the original one (cksum, for example), and monitor a single transfer and its behavior, performance, CPU load on all involved machines._
 
 <table>
   <tr>
@@ -153,7 +154,8 @@ Tool: iftop
 
 <br>
 
-#### Test3: "DATASET TEST". The next step would be to mimic a dataset (multi-file) transfer, i.e. take a bunch of random files (e.g. 10), could even be replicas of the same one but with different names, trigger a transfer of the entire set (still, on the same A->B path as in point 1), and have them all moved to destination. Monitor how the system behaves, if as expected or not (e.g. sequential? in parallel? how in parallel? who arrives first? all cksum-ok? how long did it took? any configuration change to be tried out?).
+#### Test3: "DATASET TEST".
+_The next step would be to mimic a dataset (multi-file) transfer, i.e. take a bunch of random files (e.g. 10), could even be replicas of the same one but with different names, trigger a transfer of the entire set (still, on the same A->B path as in point 1), and have them all moved to destination. Monitor how the system behaves, if as expected or not (e.g. sequential? in parallel? how in parallel? who arrives first? all cksum-ok? how long did it took? any configuration change to be tried out?)._
 
 <table>
   <tr>
@@ -227,7 +229,8 @@ Tool: iftop
 
 <br>
 
-#### Test4: "INCOMPLETE DATASET TEST". Another step would be to redo test 3 by renaming e.g. 1 file on site A, so it cannot be found. The system is able to tell you that 9 files are transferred and the 10th is impossible?
+#### Test4: "INCOMPLETE DATASET TEST".
+_Another step would be to redo test 3 by renaming e.g. 1 file on site A, so it cannot be found. The system is able to tell you that 9 files are transferred and the 10th is impossible?_
 
 <table>
   <tr>
@@ -301,7 +304,8 @@ Tool: iftop
 
 <br>
 
-#### Test 5: "MULTI-SOURCE TEST". Another step - if the system allows this - would be to have e.g. 7 files on site A and 3 files on site B, and try to do the same test as point 3 (i.e. complete dataset) and move all 10 files to site C. Is the system able to understand, if 10 files are needed in C, where they are and where to pick them from? (perhaps not yet in the code?)
+#### Test 5: "MULTI-SOURCE TEST".
+_Another step - if the system allows this - would be to have e.g. 7 files on site A and 3 files on site B, and try to do the same test as point 3 (i.e. complete dataset) and move all 10 files to site C. Is the system able to understand, if 10 files are needed in C, where they are and where to pick them from? (perhaps not yet in the code?)_
 
 <table>
   <tr>
@@ -392,7 +396,8 @@ Tool: iftop
 
 <br>
 
-#### Test 6: "Site FAILURE TEST". Same as 5, i.e. A+B transferring to C, but switch A OFF (or rename all files there). How does the system behaves?
+#### Test 6: "Site FAILURE TEST".
+_Same as 5, i.e. A+B transferring to C, but switch A OFF (or rename all files there). How does the system behaves?_
 
 **Observation:**
 
